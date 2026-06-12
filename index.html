@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Zoológico Virtual de Osorio</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial,sans-serif;
+background:linear-gradient(135deg,#fff8b3,#ffd54f);
+}
+
+/* MENÚ */
+
+nav{
+background:#ffca28;
+padding:15px;
+text-align:center;
+box-shadow:0 2px 10px rgba(0,0,0,.2);
+}
+
+nav button{
+background:white;
+color:#ff9800;
+border:none;
+padding:12px 20px;
+margin:5px;
+border-radius:10px;
+font-weight:bold;
+cursor:pointer;
+transition:.3s;
+}
+
+nav button:hover{
+background:#fff3cd;
+transform:scale(1.05);
+}
+
+/* SECCIONES */
+
+.seccion{
+display:none;
+padding:30px;
+min-height:80vh;
+}
+
+.activa{
+display:block;
+}
+
+/* TÍTULOS */
+
+h1{
+text-align:center;
+color:#ff9800;
+}
+
+/* GALERÍA */
+
+.galeria{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:20px;
+}
+
+.card{
+background:white;
+border-radius:20px;
+padding:15px;
+text-align:center;
+box-shadow:0 4px 10px rgba(0,0,0,.2);
+}
+
+.card img{
+width:100%;
+height:220px;
+object-fit:cover;
+border-radius:15px;
+transition:.4s;
+}
+
+.card img:hover{
+transform:scale(1.05);
+}
+
+.card button{
+background:#ffca28;
+color:white;
+border:none;
+padding:10px;
+border-radius:10px;
+cursor:pointer;
+margin-top:10px;
+}
+
+.card button:hover{
+background:#ff9800;
+}
+
+.dato{
+display:none;
+margin-top:10px;
+}
+
+/* FORMULARIO */
+
+form{
+background:white;
+max-width:700px;
+margin:auto;
+padding:25px;
+border-radius:20px;
+box-shadow:0 4px 10px rgba(0,0,0,.2);
+}
+
+input,
+textarea,
+select{
+width:100%;
+padding:12px;
+margin-top:10px;
+margin-bottom:15px;
+border-radius:10px;
+border:1px solid #ccc;
+font-size:16px;
+box-sizing:border-box;
+}
+
+form button{
+background:#ffca28;
+color:white;
+border:none;
+padding:12px;
+width:100%;
+border-radius:10px;
+font-size:18px;
+cursor:pointer;
+}
+
+form button:hover{
+background:#ff9800;
+}
+
+#respuesta{
+margin-top:20px;
+text-align:center;
+font-size:18px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- MENÚ -->
+
+<nav>
+
+<button onclick="mostrar('menu')">🏠 Menú</button>
+
+<button onclick="mostrar('galeria')">🦁 Galería</button>
+
+<button onclick="mostrar('formulario')">📝 Encuesta</button>
+
+</nav>
+
+<!-- MENÚ PRINCIPAL -->
+
+<section id="menu" class="seccion activa">
+
+<h1>🦁 Zoológico Virtual de Osorio 🐘</h1>
+
+<p style="text-align:center;font-size:22px;">
+Bienvenido a nuestro zoológico virtual.
+Descubre animales increíbles y aprende datos curiosos sobre ellos.
+</p>
+
+</section>
+
+<!-- GALERÍA -->
+
+<section id="galeria" class="seccion">
+
+<h1>🐾 Galería de Animales</h1>
+
+<div class="galeria">
+
+<div class="card">
+<img src="https://images.pexels.com/photos/1319515/pexels-photo-1319515.jpeg?auto=compress&cs=tinysrgb&w=600">
+<h2>🦒 Jirafa</h2>
+<button onclick="dato('d1')">Mostrar/Ocultar dato</button>
+<p id="d1" class="dato">
+Tiene una lengua muy larga y puede alcanzar hojas en árboles altos.
+</p>
+</div>
+
+<div class="card">
+<img src="https://images.pexels.com/photos/750539/pexels-photo-750539.jpeg?auto=compress&cs=tinysrgb&w=600">
+<h2>🦓 Cebra</h2>
+<button onclick="dato('d2')">Mostrar/Ocultar dato</button>
+<p id="d2" class="dato">
+Cada cebra tiene un patrón de rayas único.
+</p>
+</div>
+
+<div class="card">
+<img src="https://images.pexels.com/photos/1207875/pexels-photo-1207875.jpeg?auto=compress&cs=tinysrgb&w=600">
+<h2>🐵 Mono</h2>
+<button onclick="dato('d3')">Mostrar/Ocultar dato</button>
+<p id="d3" class="dato">
+Los monos pueden aprender a usar herramientas para obtener comida.
+</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- FORMULARIO -->
+
+<section id="formulario" class="seccion">
+
+<h1>🦁 Encuesta del Zoológico 🐾</h1>
+
+<form onsubmit="enviar(event)">
+
+<label><strong>👤 Tu nombre:</strong></label>
+
+<input
+type="text"
+id="nombre"
+placeholder="Escribe tu nombre"
+required>
+
+<label><strong>🐾 Animal favorito:</strong></label>
+
+<select id="animal" required>
+
+<option value="">Selecciona uno</option>
+
+<option>🦒 Jirafa</option>
+<option>🦓 Cebra</option>
+<option>🐵 Mono</option>
+
+</select>
+
+<label><strong>⭐ ¿Qué te pareció la página?</strong></label>
+
+<input
+type="range"
+id="calificacion"
+min="1"
+max="10"
+value="5"
+oninput="valor.innerHTML=this.value">
+
+<p style="text-align:center;">
+⭐ Calificación:
+<span id="valor">5</span>/10
+</p>
+
+<label><strong>🦁 ¿Qué animal te gustaría agregar?</strong></label>
+
+<input
+type="text"
+id="nuevoAnimal"
+placeholder="Ejemplo: Panda">
+
+<label><strong>💬 Comentario:</strong></label>
+
+<textarea
+id="comentario"
+rows="5"
+placeholder="Escribe tu opinión..."
+required>
+</textarea>
+
+<button type="submit">
+🎉 Enviar Encuesta
+</button>
+
+<div id="respuesta"></div>
+
+</form>
+
+</section>
+
+<script>
+
+function mostrar(id){
+
+document.querySelectorAll('.seccion')
+.forEach(sec=>sec.classList.remove('activa'));
+
+document.getElementById(id)
+.classList.add('activa');
+
+}
+
+function dato(id){
+
+let elemento=document.getElementById(id);
+
+if(elemento.style.display==="block"){
+elemento.style.display="none";
+}else{
+elemento.style.display="block";
+}
+
+}
+
+function enviar(event){
+
+event.preventDefault();
+
+let nombre=document.getElementById("nombre").value;
+let animal=document.getElementById("animal").value;
+let calificacion=document.getElementById("calificacion").value;
+let nuevoAnimal=document.getElementById("nuevoAnimal").value;
+
+document.getElementById("respuesta").innerHTML=
+
+"<div style='background:#fff8dc;padding:20px;border-radius:15px;border:2px solid #ffd54f;'>"+
+"🎉 <h3>¡Gracias, "+nombre+"!</h3>"+
+"🐾 Tu animal favorito es: <b>"+animal+"</b><br><br>"+
+"⭐ Calificación: <b>"+calificacion+"/10</b><br><br>"+
+"🦁 Animal sugerido: <b>"+nuevoAnimal+"</b><br><br>"+
+"🐘 ¡Gracias por visitar el Zoológico Virtual de Osorio!"
++"</div>";
+
+}
+
+</script>
+
+</body>
+</html>
